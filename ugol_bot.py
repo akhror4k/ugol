@@ -9,6 +9,15 @@ KOMIR_TURLARI = {
 
 user_data = {}
 
+# GitHub raw video URLs
+VIDEO_LINKS = {
+    "Арешка": "https://raw.githubusercontent.com/akhror4k/ugol/main/areska.mp4",
+    "Семичка": "https://raw.githubusercontent.com/akhror4k/ugol/main/semichka.MP4",
+    "Отбор": "https://raw.githubusercontent.com/akhror4k/ugol/main/otbor.mp4",
+    "Процесс1": "https://raw.githubusercontent.com/akhror4k/ugol/main/process1.mp4",
+    "Процесс2": "https://raw.githubusercontent.com/akhror4k/ugol/main/process2.mp4"
+}
+
 # Menyular
 asosiy_menyu = ReplyKeyboardMarkup([
     ["🪨 Ko'mir turlari", "📸 Ko'mirni ko'rish"],
@@ -43,20 +52,20 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text("Qaysi ko'mirni ko'rmoqchisiz?", reply_markup=ReplyKeyboardMarkup(tugmalar, resize_keyboard=True))
 
     elif text == "Арешка":
-        await context.bot.send_video(chat_id, video=open("areska.mp4", "rb"))
+        await context.bot.send_video(chat_id, video=VIDEO_LINKS["Арешка"])
         await update.message.reply_text("Yana ko‘rmoqchimisiz?", reply_markup=orqaga_menyu)
 
     elif text == "Семичка":
-        await context.bot.send_video(chat_id, video=open("semichka.mp4", "rb"))
+        await context.bot.send_video(chat_id, video=VIDEO_LINKS["Семичка"])
         await update.message.reply_text("Yana ko‘rmoqchimisiz?", reply_markup=orqaga_menyu)
 
     elif text == "Отбор":
-        await context.bot.send_video(chat_id, video=open("otbor.mp4", "rb"))
+        await context.bot.send_video(chat_id, video=VIDEO_LINKS["Отбор"])
         await update.message.reply_text("Yana ko‘rmoqchimisiz?", reply_markup=orqaga_menyu)
 
     elif text == "Процесс":
-        await context.bot.send_video(chat_id, video=open("process1.mp4", "rb"))
-        await context.bot.send_video(chat_id, video=open("process2.mp4", "rb"))
+        await context.bot.send_video(chat_id, video=VIDEO_LINKS["Процесс1"])
+        await context.bot.send_video(chat_id, video=VIDEO_LINKS["Процесс2"])
         await update.message.reply_text("Yana ko‘rmoqchimisiz?", reply_markup=orqaga_menyu)
 
     elif text == "🧮 Narx hisoblash":
@@ -84,7 +93,10 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
             await update.message.reply_text(f"💰 Umumiy narx: {price} so'm", reply_markup=orqaga_menyu)
 
     elif text == "📞 Bog'lanish":
-        await update.message.reply_text("📞 Telefon: +99893 477 3515  📞+99899 089 0110 📞+99893 483 6472 📞@ideal_coal\n📍 FARGONA VILOYATI QUVASOY SHAHAR", reply_markup=orqaga_menyu)
+        await update.message.reply_text(
+            "📞 Telefon: +99893 477 3515  📞+99899 089 0110 📞+99893 483 6472 📞@ideal_coal\n📍 FARGONA VILOYATI QUVASOY SHAHAR",
+            reply_markup=orqaga_menyu
+        )
 
     else:
         await update.message.reply_text("Uzr, tushunmadim. Iltimos, menyudan tanlang 😅", reply_markup=asosiy_menyu)
